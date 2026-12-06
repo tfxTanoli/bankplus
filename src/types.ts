@@ -44,6 +44,7 @@ export interface JobPosting {
 export interface WhatsAppChannel {
   id: string;
   state: string;
+  region?: 'North & Central' | 'West' | 'South' | 'East' | 'North East India';
   cityFocus: string;
   membersCount: string;
   verifiedActive: boolean;
@@ -126,4 +127,5 @@ export interface CommunityGalleryItem {
   fileName?: string;
   caption: string;
   tag: string;
+  facebookLink?: string;
 }

@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navItems = [
     { id: 'home', label: 'Home' },
-    { id: 'programs', label: 'Flagship Programs', highlight: 'Guaranteed' },
+    { id: 'programs', label: 'Flagship Programs', highlight: 'Unlimited' },
     { id: 'jobs', label: 'Banking Jobs & Channels', badge: 'Live Openings' },
     { id: 'stories', label: 'Success Stories', badge: '3,000+' },
     { id: 'centres', label: 'Centres & Labs', badge: '10 Open' },
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      {/* Centered Selection Guarantee Top Announcement Bar */}
+      {/* Centered Unlimited Training & Interviews Top Announcement Bar */}
       <div className="bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black py-1.5 px-3 sm:px-4 text-center border-b border-amber-500/20 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-1.5 text-center leading-snug">
           <span className="text-slate-950 font-black">★</span>

@@ -322,7 +322,7 @@ export const ReelsSectionEditorModal: React.FC<ReelsSectionEditorModalProps> = (
               </div>
 
               {/* Live Preview Box */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-pink-50/50 via-slate-50 to-blue-50/50 border border-pink-200">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50/50 via-slate-50 to-indigo-50/50 border border-blue-200">
                 <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-3">
                   Live Header Preview
                 </span>
@@ -418,7 +418,7 @@ export const ReelsSectionEditorModal: React.FC<ReelsSectionEditorModalProps> = (
                             <span className="font-bold text-slate-700 block mb-1">
                               Replace Image:
                             </span>
-                            <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-pink-50 hover:bg-pink-100 text-pink-700 rounded-xl font-bold border border-pink-200 cursor-pointer transition-colors w-full justify-center">
+                            <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl font-bold border border-blue-200 cursor-pointer transition-colors w-full justify-center">
                               <Upload className="w-3.5 h-3.5" />
                               <span>{isProcessing ? 'Processing...' : 'Upload New Photo'}</span>
                               <input

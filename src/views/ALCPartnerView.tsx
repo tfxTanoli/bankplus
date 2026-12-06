@@ -115,7 +115,7 @@ export const ALCPartnerView: React.FC = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Open Now ALCs:</span>
-                  <strong className="text-emerald-700 font-bold">10 Active Cities</strong>
+                  <strong className="text-emerald-700 font-bold">15 Active ALCs</strong>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Student Track Record:</span>
@@ -270,7 +270,7 @@ export const ALCPartnerView: React.FC = () => {
                 <strong className="text-slate-900">Highlighted on our Social Media Pages and Website</strong>. Your center receives an official verified centre listing on the BankPlus portal, verified Facebook shoutouts, and local digital lead redirection.
               </p>
               <div className="pt-2 text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-pink-600 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                 <span>Featured on central website &amp; social handles</span>
               </div>
             </div>
@@ -384,7 +384,7 @@ export const ALCPartnerView: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. ALCs Network (7 Active + 3 Coming Soon) */}
+      {/* 3. ALCs Network (15 Active + 3 Coming Soon) */}
       <section className="space-y-8">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#003399] text-xs font-bold border border-blue-200">
@@ -395,25 +395,24 @@ export const ALCPartnerView: React.FC = () => {
             Authorized Learning Centres (ALCs)
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm">
-            7 active Authorized Learning Centres operating with verified addresses, plus 3 upcoming centres opening soon.
+            15 active Authorized Learning Centres operating with verified addresses, plus 3 upcoming centres opening soon.
           </p>
         </div>
 
-        {/* 7 Open Now Centres */}
+        {/* 15 Open Now Centres */}
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>7 ALCs Open Now (Walk-ins, Admissions & Classrooms Active)</span>
+            <span>15 ALCs Open Now (Walk-ins, Admissions & Classrooms Active)</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {ALC_OPEN_NOW_LIST.map((city, idx) => {
-              const centreData = CENTRES.find(c => c.city.toLowerCase() === city.toLowerCase());
-              const address = centreData?.fullAddress || `${city} City`;
+            {CENTRES.filter(c => !c.isHQ && c.id !== 'gurugram-co' && !c.isComingSoon).map((centre) => {
+              const address = centre.fullAddress;
 
               return (
                 <div 
-                  key={idx}
+                  key={centre.id}
                   className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all space-y-3 group flex flex-col justify-between"
                 >
                   <div className="space-y-2">
@@ -426,14 +425,15 @@ export const ALCPartnerView: React.FC = () => {
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-base font-black text-slate-900">{city} ALC</h3>
-                      <p className="text-xs text-slate-600 line-clamp-2 mt-1 leading-snug">
+                      <h3 className="text-base font-black text-slate-900">{centre.branchName}</h3>
+                      <p className="text-[11px] font-bold text-blue-800">{centre.city}, {centre.state}</p>
+                      <p className="text-xs text-slate-600 line-clamp-3 mt-1 leading-snug">
                         {address}
                       </p>
                     </div>
                   </div>
                   <a
-                    href={`https://wa.me/${OFFICIAL_ALC_WHATSAPP_RAW}?text=${encodeURIComponent(`Hi BankPlus, I am enquiring about the ${city} ALC at ${address}.`)}`}
+                    href={`https://wa.me/${OFFICIAL_ALC_WHATSAPP_RAW}?text=${encodeURIComponent(`Hi BankPlus, I am enquiring about the ${centre.branchName} at ${address}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition-colors flex items-center justify-center gap-1 border border-emerald-200"
@@ -454,10 +454,10 @@ export const ALCPartnerView: React.FC = () => {
             <span>Upcoming ALCs (Coming Soon)</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ALC_COMING_SOON_LIST.map((city, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CENTRES.filter(c => c.isComingSoon).map((centre) => (
               <div 
-                key={idx}
+                key={centre.id}
                 className="bg-amber-50/40 rounded-2xl p-5 border border-amber-200 hover:border-amber-400 hover:shadow-sm transition-all space-y-3 group flex flex-col justify-between"
               >
                 <div className="space-y-2">
@@ -470,14 +470,15 @@ export const ALCPartnerView: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-slate-900">{city} ALC</h3>
+                    <h3 className="text-base font-black text-slate-900">{centre.branchName}</h3>
+                    <p className="text-[11px] font-bold text-amber-900">{centre.city}, {centre.state}</p>
                     <p className="text-xs text-amber-900/80 mt-1">
                       Launching Shortly • Admissions & Venue Announcement Pending
                     </p>
                   </div>
                 </div>
                 <a
-                  href={`https://wa.me/${OFFICIAL_ALC_WHATSAPP_RAW}?text=${encodeURIComponent(`Hi BankPlus, I want to get notified when the ${city} ALC opens.`)}`}
+                  href={`https://wa.me/${OFFICIAL_ALC_WHATSAPP_RAW}?text=${encodeURIComponent(`Hi BankPlus, I want to get notified when the ${centre.branchName} opens.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2 px-3 rounded-lg bg-white hover:bg-amber-100/60 text-amber-900 font-bold text-xs transition-colors flex items-center justify-center gap-1 border border-amber-300"
@@ -536,7 +537,13 @@ export const ALCPartnerView: React.FC = () => {
               key={item.id}
               className="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 group hover:shadow-lg transition-all"
             >
-              <div className="relative h-48 overflow-hidden bg-slate-100">
+              <a 
+                href={item.facebookLink || OFFICIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative h-48 overflow-hidden bg-slate-100 block cursor-pointer"
+                title="Click to view photo on BankPlus Facebook"
+              >
                 <img 
                   src={item.image} 
                   alt={item.caption}
@@ -551,7 +558,13 @@ export const ALCPartnerView: React.FC = () => {
                 <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[11px] font-bold backdrop-blur-xs">
                   {item.tag}
                 </div>
-              </div>
+                <div className="absolute top-3 right-3 z-20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-sm transition-transform group-hover:scale-105">
+                    <Facebook className="w-3 h-3 fill-white" />
+                    <span>Facebook</span>
+                  </span>
+                </div>
+              </a>
               <div className="p-4">
                 <p className="text-xs font-bold text-slate-800 leading-snug">
                   {item.caption}

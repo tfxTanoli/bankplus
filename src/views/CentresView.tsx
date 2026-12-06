@@ -70,13 +70,13 @@ export const CentresView: React.FC<CentresViewProps> = () => {
       <div className="text-center space-y-3 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#003399] text-xs font-bold border border-blue-200">
           <MapPin className="w-4 h-4 text-[#003399]" />
-          <span>PAN India Network • {ALC_OPEN_NOW_LIST.length} Active ALCs • {ALC_COMING_SOON_LIST.length} Coming Soon</span>
+          <span>PAN India Network • 15 Active ALCs • {ALC_COMING_SOON_LIST.length} Coming Soon</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#001f5c] tracking-tight">
           BankPlus Offices & Learning Centres
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Visit our registered office in Kanpur, corporate headquarters in Gurugram, our 7 active Authorized Learning Centres (ALCs), or explore upcoming centres opening soon.
+          Visit our registered office in Kanpur, corporate headquarters in Gurugram, our 15 active Authorized Learning Centres (ALCs), or explore upcoming centres opening soon.
         </p>
 
         {/* City Filter Pills */}
@@ -176,7 +176,7 @@ export const CentresView: React.FC<CentresViewProps> = () => {
               <span>Campus Map View (India Network)</span>
             </h3>
             <span className="text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              7 Active • 3 Coming Soon
+              15 Active • 3 Coming Soon
             </span>
           </div>
 
@@ -191,7 +191,7 @@ export const CentresView: React.FC<CentresViewProps> = () => {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-emerald-900 text-xs flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                  <span>7 ALCs Open Now (Walk-ins & Classes Active):</span>
+                  <span>15 ALCs Open Now (Walk-ins & Classes Active):</span>
                 </span>
                 <span className="text-[10px] text-slate-500 font-medium">Click to focus</span>
               </div>
@@ -497,7 +497,13 @@ export const CentresView: React.FC<CentresViewProps> = () => {
               key={item.id}
               className="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 group hover:shadow-lg transition-all flex flex-col justify-between"
             >
-              <div className="relative h-48 overflow-hidden bg-slate-100 group">
+              <a 
+                href={item.facebookLink || OFFICIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative h-48 overflow-hidden bg-slate-100 block cursor-pointer"
+                title="Click to view photo on BankPlus Facebook"
+              >
                 <img 
                   src={item.image} 
                   alt={item.caption}
@@ -512,7 +518,13 @@ export const CentresView: React.FC<CentresViewProps> = () => {
                 <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[11px] font-bold backdrop-blur-xs">
                   {item.tag}
                 </div>
-              </div>
+                <div className="absolute top-3 right-3 z-20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-sm transition-transform group-hover:scale-105">
+                    <Facebook className="w-3 h-3 fill-white" />
+                    <span>Facebook</span>
+                  </span>
+                </div>
+              </a>
               <div className="p-4">
                 <p className="text-xs font-bold text-slate-800 leading-snug">
                   {item.caption}

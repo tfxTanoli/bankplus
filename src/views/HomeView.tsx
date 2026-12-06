@@ -129,17 +129,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
     { num: '03', title: 'Ex-Banker Mocks', desc: '1-on-1 interviews with retired DGMs & Chief General Managers' },
     { num: '04', title: 'Corporate Drives', desc: 'Direct interview scheduling with HDFC, ICICI, Axis & SBI channel' },
     { num: '05', title: 'Personal Feedback', desc: 'Detailed video review of body language, communication & banking concepts' },
-    { num: '06', title: 'Final Selection', desc: 'Guaranteed offer letter in hand or continuous unlimited training' },
+    { num: '06', title: 'Final Selection', desc: 'Offer letter in hand with unlimited training & interview support' },
   ];
 
   const faqs = [
     {
-      q: 'What does 100% Selection Guarantee mean?',
+      q: 'What does "Unlimited Training + Unlimited Interviews till Selection" mean?',
       a: `${SELECTION_GUARANTEE_STATEMENT}. If you do not secure a banking appointment letter in your initial batch, you receive unlimited repeat batches at zero additional fee, continuous speed lab mock drills, and regular private bank placement interviews until you hold your official appointment letter.`
     },
     {
       q: 'What is the fee structure and can I pay in monthly EMIs?',
-      a: 'BankPlus course fees range from ₹9,000 to ₹25,000 depending on your selected program track. You can reserve your seat with an initial registration deposit and pay the remaining balance in 3 to 5 easy monthly installments (pay as low as ₹2,500/month). All subsequent training and interview schedules are 100% free until you get selected.'
+      a: 'BankPlus course fees range from ₹9,000 to ₹25,000 depending on your selected program track. You can reserve your seat with an initial registration deposit and pay the remaining balance in 3 to 5 easy monthly installments (pay as low as ₹2,500/month). All subsequent training and interview schedules are free until you get selected.'
     },
     {
       q: 'Can non-commerce or engineering graduates join?',
@@ -155,7 +155,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     },
     {
       q: 'Where are BankPlus Authorized Learning Centres (ALCs) located?',
-      a: 'BankPlus has active ALCs open now in Bharatpur, Rudrapur, Budaun, Saharanpur, Siwan, Dineshpur, and Varanasi, with upcoming centres coming soon in Farrukhabad, Gorakhpur, Bareilly, and Unnao. Our Registered Office is at 16/19 C2 Civil Lines, Kanpur 208001 and Corporate Office is at JMD Megapolis, Udyog Vihar, Gurugram. ALC franchises are solicited PAN India.'
+      a: 'BankPlus has 15 active ALCs open now across Rajasthan, Uttarakhand, Uttar Pradesh, and Bihar (Bharatpur, Jaipur, Jodhpur, Bhilwara, Sirohi, Dehradun, Rudrapur, Dineshpur, Saharanpur, Budaun, Farukhabad, Jhansi, Varanasi [Paharia & Ramkatora], and Siwan), with upcoming centres coming soon in Bareilly, Unnao, and Gorakhpur. Our Registered Office is at 16/19 C2 Civil Lines, Kanpur 208001 and Corporate Office is at JMD Megapolis, Udyog Vihar, Gurugram. ALC franchises are solicited PAN India.'
     }
   ];
 
@@ -200,7 +200,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               on One Platform.
             </h1>
 
-            {/* 100% Selection Guarantee Prominent Callout Banner */}
+            {/* Unlimited Training + Unlimited Interviews Prominent Callout Banner */}
             <div className="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-blue-50 border-2 border-amber-400 shadow-sm text-left">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-black shadow-xs mt-0.5">
@@ -209,7 +209,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="grow">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <span className="text-xs font-black uppercase tracking-wider text-amber-800 block">
-                      Official Institutional Guarantee
+                      Official Career Commitment
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-xs">
                       <CreditCard className="w-3 h-3" />
@@ -228,13 +228,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
             {/* Subtitle */}
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-              Join 3,000+ candidates who built successful banking careers. Dual-track preparation for SBI, IBPS, HDFC, ICICI, and Axis with our <strong>100% Selection Guarantee</strong> pathway and direct corporate interview drives.
+              Join 3,000+ candidates who built successful banking careers. Dual-track preparation for SBI, IBPS, HDFC, ICICI, and Axis with <strong>Unlimited Training + Unlimited Interviews till Selection</strong> and direct corporate interview drives.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 pt-2">
               <a
-                href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20enroll%20in%20the%20100%25%20Guaranteed%20Banking%20Batch.`}
+                href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20enroll%20in%20the%20Banking%20Selection%20Batch.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
@@ -376,12 +376,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          {/* Card 2: HYBRID SELECTION GUARANTEE (MOST POPULAR) */}
+          {/* Card 2: HYBRID SELECTION TRACK (MOST POPULAR) */}
           <div className="bg-gradient-to-b from-[#001f5c] to-[#003399] text-white rounded-2xl p-6 sm:p-8 shadow-2xl relative border-2 border-emerald-400 flex flex-col justify-between space-y-6 transform lg:-translate-y-2">
             {/* Top Ribbon */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-400 text-slate-950 font-black text-xs px-4 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5">
               <Star className="w-3.5 h-3.5 fill-slate-950" />
-              <span>MOST POPULAR • 90-DAY SELECTION GUARANTEE</span>
+              <span>MOST POPULAR • 90-DAY HYBRID TRACK</span>
             </div>
 
             <div className="space-y-4 pt-2">
@@ -390,16 +390,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
               <div>
                 <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">Zero-Risk Dual Track</span>
-                <h3 className="text-2xl font-black text-white mt-1">Govt + Pvt Guaranteed Selection</h3>
+                <h3 className="text-2xl font-black text-white mt-1">Govt + Pvt Banking Hybrid</h3>
                 <p className="text-xs text-blue-100 mt-1.5 leading-relaxed">
-                  Prepare for prestigious Govt exams while securing a guaranteed private bank appointment within 90 days.
+                  Prepare for prestigious Govt exams while attending direct private bank interviews within 90 days.
                 </p>
               </div>
 
               <div className="space-y-2.5 pt-2 border-t border-blue-800/80 text-xs text-slate-100">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-                  <span><strong>100% Placement Assurance:</strong> Unlimited interviews till offer</span>
+                  <span><strong>Unlimited Support:</strong> Unlimited Training + Unlimited Interviews till Selection</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -427,7 +427,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
               <a
-                href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20enroll%20in%20the%2090-Day%20Guaranteed%20Govt%20%2B%20Private%20Batch.`}
+                href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20enroll%20in%20the%2090-Day%20Govt%20%2B%20Private%20Hybrid%20Batch.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
@@ -456,7 +456,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="space-y-2.5 pt-2 border-t border-slate-100 text-xs text-slate-700">
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-semibold text-emerald-950">100% Selection Guarantee: Unlimited Training + Unlimited Interviews till Selection</span>
+                  <span className="font-semibold text-emerald-950">Unlimited Training + Unlimited Interviews till Selection</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -501,13 +501,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
             <span className="text-xs font-bold text-[#003399] uppercase tracking-wider">
-              Methodology for Guaranteed Results
+              Methodology for Consistent Results
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#001f5c]">
               How BankPlus Delivers Selection in 90 Days
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm">
-              Our proven 6-stage scientific workflow guarantees candidate competency before setting foot in the interview room.
+              Our proven 6-stage scientific workflow builds candidate competency before setting foot in the interview room.
             </p>
           </div>
 
@@ -759,6 +759,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-xl transition-colors"
               >
+                <Facebook className="w-3.5 h-3.5 fill-[#1877F2] text-[#1877F2]" />
                 <span>{reelsText.buttonText}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -797,6 +798,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute inset-0 flex items-center justify-center cursor-pointer"
+                      title="Watch video on Facebook"
                     >
                       <div className="w-10 h-10 rounded-full bg-white/90 text-[#1877F2] flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#1877F2] group-hover:text-white transition-all">
                         <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -805,7 +807,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                     <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white space-y-0.5 pointer-events-none">
                       <span className="text-[10px] text-emerald-400 font-bold block">
-                        {reel.views} views
+                        {reel.views} views on Facebook
                       </span>
                       <h4 className="text-xs font-bold line-clamp-2 text-white">
                         {reel.title}
@@ -825,7 +827,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* Student Community Friendly Photos */}
+        {/* Student Community Friendly Photos with Facebook Redirect Links */}
         <div className="pt-6 space-y-4" id="home-campus-life-section">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 border-b border-slate-200 pb-3">
             <div className="space-y-1 max-w-xl">
@@ -839,6 +841,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {campusLifeText.subtitle}
               </p>
             </div>
+            <a
+              href={OFFICIAL_FACEBOOK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-xl transition-colors"
+            >
+              <Facebook className="w-3.5 h-3.5 fill-[#1877F2] text-[#1877F2]" />
+              <span>View Photos on Facebook</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -848,7 +860,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   key={item.id || idx}
                   className="bg-white rounded-xl overflow-hidden card-shadow border border-slate-200 group hover:shadow-md transition-all relative flex flex-col justify-between"
                 >
-                  <div className="relative h-28 overflow-hidden bg-slate-100">
+                  <a 
+                    href={item.facebookLink || OFFICIAL_FACEBOOK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative h-28 overflow-hidden bg-slate-100 block group/photo cursor-pointer"
+                    title="Click to view photo on BankPlus Facebook"
+                  >
                     <img 
                       src={item.image} 
                       alt={item.caption}
@@ -863,7 +881,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div className="absolute top-1.5 left-1.5 px-1.5 py-0.2 rounded bg-slate-900/80 text-white text-[9px] font-bold backdrop-blur-xs">
                       {item.tag}
                     </div>
-                  </div>
+                    <div className="absolute bottom-1.5 right-1.5 p-1 rounded-full bg-[#1877F2] text-white shadow-xs opacity-90 group-hover/photo:opacity-100 transition-opacity flex items-center justify-center">
+                      <Facebook className="w-2.5 h-2.5 fill-white" />
+                    </div>
+                  </a>
                   <div className="p-2">
                     <p className="text-[11px] font-medium text-slate-700 line-clamp-2 leading-tight">
                       {item.caption}
@@ -1020,7 +1041,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 Launch an Authorized BankPlus Centre in Your City
               </h2>
               <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl">
-                ALCs are solicited for PAN India. 7 Active centres open now in Bharatpur, Rudrapur, Budaun, Saharanpur, Siwan, Dineshpur, and Varanasi, plus upcoming centres in Farrukhabad, Gorakhpur, Bareilly, and Unnao.
+                ALCs are solicited for PAN India. 15 Active centres open now across Rajasthan, Uttarakhand, Uttar Pradesh, and Bihar (Bharatpur, Jaipur, Jodhpur, Bhilwara, Sirohi, Dehradun, Rudrapur, Dineshpur, Saharanpur, Budaun, Farukhabad, Jhansi, Varanasi, and Siwan), plus upcoming centres in Bareilly, Unnao, and Gorakhpur.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm">
@@ -1029,7 +1050,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <span className="text-slate-300 text-xs">Centres Solicited</span>
                 </div>
                 <div className="bg-white/10 px-4 py-2.5 rounded-xl border border-white/15">
-                  <span className="text-white font-bold block text-base">7 Active + 4 Upcoming</span>
+                  <span className="text-white font-bold block text-base">15 Active + 3 Upcoming</span>
                   <span className="text-slate-300 text-xs">Centres Across 4 States</span>
                 </div>
                 <div className="bg-white/10 px-4 py-2.5 rounded-xl border border-white/15">

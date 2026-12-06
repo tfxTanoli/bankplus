@@ -224,7 +224,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-xs">
               <li>
                 <button onClick={() => handleNav('programs')} className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer">
-                  Govt + Pvt Selection Guarantee (90-Day)
+                  Govt + Pvt Banking Hybrid (90-Day)
                 </button>
               </li>
               <li>
@@ -254,23 +254,29 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="space-y-3">
             <h4 className="text-white font-bold text-sm uppercase tracking-wider border-b border-slate-800 pb-2 flex items-center justify-between">
               <span>ALCs & Centres</span>
-              <span className="text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800 font-bold">7 Active + 4 Upcoming</span>
+              <span className="text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800 font-bold">15 Active + 3 Upcoming</span>
             </h4>
             <p className="text-[11px] text-slate-400">
               Walk-in for admissions or computer lab practice:
             </p>
             <div className="grid grid-cols-2 gap-1.5 text-xs text-slate-300">
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Bharatpur</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Rudrapur</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Budaun</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Saharanpur</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Siwan</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Dineshpur</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Varanasi</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Farrukhabad</span>
-              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Gorakhpur</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Bharatpur (RJ)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Jaipur (RJ)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Jodhpur (RJ)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Bhilwara (RJ)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Sirohi (RJ)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Dehradun (UK)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Rudrapur (UK)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Dineshpur (UK)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Saharanpur (UP)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Budaun (UP)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Farukhabad (UP)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Jhansi (UP)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Varanasi (2 ALCs)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Siwan (BR)</span>
               <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Bareilly (Soon)</span>
               <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Unnao (Soon)</span>
+              <span className="hover:text-white cursor-pointer" onClick={() => handleNav('centres')}>• Gorakhpur (Soon)</span>
             </div>
             <div className="pt-2">
               <button 
@@ -315,6 +321,15 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button onClick={() => handleNav('stories')} className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer">
                   3,000+ Placement Hall of Fame
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => setActiveLegalModal('privacy')} 
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer flex items-center gap-1.5"
+                >
+                  <Lock className="w-3 h-3 text-[#38bdf8]" />
+                  <span>Privacy Policy & Compliance</span>
                 </button>
               </li>
               <li>
@@ -481,8 +496,8 @@ export const Footer: React.FC<FooterProps> = ({
               {activeLegalModal === 'terms' && (
                 <>
                   <div className="space-y-1">
-                    <h4 className="font-bold text-slate-900 text-sm">1. 100% Selection Guarantee Framework</h4>
-                    <p>Our 100% Selection Guarantee provides candidates with unlimited training batches, ongoing CBT lab drill access, and repeated private bank interview drives until an official appointment letter is received, subject to candidate maintaining 85% attendance.</p>
+                    <h4 className="font-bold text-slate-900 text-sm">1. Unlimited Training &amp; Interview Framework</h4>
+                    <p>Our Unlimited Training + Unlimited Interviews till Selection framework provides candidates with unlimited training batches, ongoing CBT lab drill access, and repeated private bank interview drives until an official appointment letter is received, subject to candidate maintaining 85% attendance.</p>
                   </div>
 
                   <div className="space-y-1">

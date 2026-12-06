@@ -74,7 +74,7 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
             </h4>
           </div>
           <p className="text-[11px] text-slate-400">
-            7 Active ALCs • 3 Coming Soon • Registered & Corporate Offices
+            15 Active ALCs • 3 Coming Soon • Registered & Corporate Offices
           </p>
         </div>
 
@@ -207,16 +207,30 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
             <line x1="258" y1="258" x2="182" y2="213" stroke="#38bdf8" strokeWidth="1.2" />
             {/* Line from Kanpur HQ to Varanasi */}
             <line x1="258" y1="258" x2="316" y2="282" stroke="#38bdf8" strokeWidth="1.2" />
-            {/* Line from Kanpur HQ to Budaun */}
-            <line x1="258" y1="258" x2="226" y2="224" stroke="#38bdf8" strokeWidth="1.2" />
+            {/* Line from Kanpur HQ to Jhansi */}
+            <line x1="258" y1="258" x2="228" y2="286" stroke="#38bdf8" strokeWidth="1.2" />
+            {/* Line from Kanpur HQ to Farukhabad */}
+            <line x1="258" y1="258" x2="241" y2="239" stroke="#38bdf8" strokeWidth="1.2" />
+            {/* Line from Farukhabad to Budaun */}
+            <line x1="241" y1="239" x2="226" y2="224" stroke="#10b981" strokeWidth="1.2" />
             {/* Line from Varanasi to Siwan */}
             <line x1="316" y1="282" x2="348" y2="262" stroke="#10b981" strokeWidth="1.2" />
             {/* Line from Gurugram to Saharanpur */}
             <line x1="182" y1="213" x2="194" y2="180" stroke="#10b981" strokeWidth="1.2" />
+            {/* Line from Saharanpur to Dehradun */}
+            <line x1="194" y1="180" x2="198" y2="165" stroke="#10b981" strokeWidth="1.2" />
             {/* Line from Saharanpur to Rudrapur/Dineshpur */}
             <line x1="194" y1="180" x2="237" y2="202" stroke="#10b981" strokeWidth="1.2" />
             {/* Line from Gurugram to Bharatpur */}
             <line x1="182" y1="213" x2="190" y2="240" stroke="#10b981" strokeWidth="1.2" />
+            {/* Line from Bharatpur to Jaipur */}
+            <line x1="190" y1="240" x2="160" y2="235" stroke="#10b981" strokeWidth="1.2" />
+            {/* Line from Jaipur to Jodhpur */}
+            <line x1="160" y1="235" x2="120" y2="248" stroke="#10b981" strokeWidth="1.2" />
+            {/* Line from Jaipur to Bhilwara */}
+            <line x1="160" y1="235" x2="145" y2="270" stroke="#10b981" strokeWidth="1.2" />
+            {/* Line from Bhilwara to Sirohi */}
+            <line x1="145" y1="270" x2="125" y2="288" stroke="#10b981" strokeWidth="1.2" />
           </g>
 
           {/* Markers / Pins for All Centres */}
@@ -275,7 +289,7 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
                 labelDx = -12;
                 labelDy = 4;
                 textAnchor = 'end';
-              } else if (centre.city === 'Farrukhabad') {
+              } else if (centre.city === 'Farukhabad' || centre.city === 'Farrukhabad') {
                 labelDx = 12;
                 labelDy = 8;
                 textAnchor = 'start';
@@ -287,10 +301,34 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
                 labelDx = -14;
                 labelDy = 5;
                 textAnchor = 'end';
+              } else if (centre.city === 'Jaipur') {
+                labelDx = -14;
+                labelDy = -3;
+                textAnchor = 'end';
+              } else if (centre.city === 'Jodhpur') {
+                labelDx = -14;
+                labelDy = 2;
+                textAnchor = 'end';
+              } else if (centre.city === 'Bhilwara') {
+                labelDx = -12;
+                labelDy = 2;
+                textAnchor = 'end';
+              } else if (centre.city === 'Sirohi') {
+                labelDx = -12;
+                labelDy = 4;
+                textAnchor = 'end';
+              } else if (centre.city === 'Dehradun') {
+                labelDx = 0;
+                labelDy = -10;
+                textAnchor = 'middle';
               } else if (centre.city === 'Saharanpur') {
                 labelDx = 0;
                 labelDy = -9;
                 textAnchor = 'middle';
+              } else if (centre.city === 'Jhansi') {
+                labelDx = 12;
+                labelDy = 6;
+                textAnchor = 'start';
               } else if (centre.city === 'Kanpur') {
                 labelDx = 0;
                 labelDy = 13;
@@ -380,33 +418,35 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
                   )}
 
                   {/* City Name Label on Map */}
-                  <text
-                    x={labelDx}
-                    y={labelDy}
-                    textAnchor={textAnchor}
-                    className={`font-sans font-bold tracking-tight select-none transition-all duration-150 ${
-                      isSelected
-                        ? 'text-white text-[9.5px] font-black'
-                        : isHovered
-                        ? 'text-white text-[8.5px]'
-                        : 'text-slate-300 text-[8px]'
-                    }`}
-                    style={{
-                      fill: isSelected
-                        ? '#ffffff'
-                        : isHovered
-                        ? '#ffffff'
-                        : isComingSoon
-                        ? '#fde68a'
-                        : '#cbd5e1',
-                      paintOrder: 'stroke',
-                      stroke: '#020617',
-                      strokeWidth: '2.5px',
-                      strokeLinejoin: 'round'
-                    }}
-                  >
-                    {centre.city} {isHQ ? '★' : isComingSoon ? '⏳' : ''}
-                  </text>
+                  {centre.id !== 'alc-varanasi-ramkatora' && (
+                    <text
+                      x={labelDx}
+                      y={labelDy}
+                      textAnchor={textAnchor}
+                      className={`font-sans font-bold tracking-tight select-none transition-all duration-150 ${
+                        isSelected
+                          ? 'text-white text-[9.5px] font-black'
+                          : isHovered
+                          ? 'text-white text-[8.5px]'
+                          : 'text-slate-300 text-[8px]'
+                      }`}
+                      style={{
+                        fill: isSelected
+                          ? '#ffffff'
+                          : isHovered
+                          ? '#ffffff'
+                          : isComingSoon
+                          ? '#fde68a'
+                          : '#cbd5e1',
+                        paintOrder: 'stroke',
+                        stroke: '#020617',
+                        strokeWidth: '2.5px',
+                        strokeLinejoin: 'round'
+                      }}
+                    >
+                      {centre.city === 'Varanasi' ? 'Varanasi (2 ALCs)' : centre.city} {isHQ ? '★' : isComingSoon ? '⏳' : ''}
+                    </text>
+                  )}
                 </g>
               );
             })}
@@ -444,11 +484,11 @@ export const IndiaCampusMap: React.FC<IndiaCampusMapProps> = ({
         <div className="flex flex-wrap items-center gap-3 font-medium">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/30"></span>
-            <span>7 Active ALCs (Open Now)</span>
+            <span>15 Active ALCs (Open Now)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-amber-500/30"></span>
-            <span>4 Coming Soon ALCs</span>
+            <span>3 Coming Soon ALCs</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-400/30 flex items-center justify-center text-[7px] text-slate-950 font-black">★</span>

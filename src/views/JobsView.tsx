@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { JobPosting } from '../types';
-import { JOB_POSTINGS, WHATSAPP_CHANNELS, OFFICIAL_FACEBOOK, OFFICIAL_FACEBOOK_HANDLE } from '../data/mockData';
+import {
+  JOB_POSTINGS,
+  WHATSAPP_CHANNELS,
+  OFFICIAL_FACEBOOK,
+  OFFICIAL_FACEBOOK_HANDLE,
+  OFFICIAL_PLACEMENT_WHATSAPP,
+  getPlacementWhatsAppUrl
+} from '../data/mockData';
 import { getMergedCampusLifeList, CAMPUS_LIFE_UPDATED_EVENT, CustomCampusLifeItem } from '../utils/campusLifeSectionStorage';
 import { 
   Briefcase, 
@@ -36,6 +43,8 @@ export const JobsView: React.FC<JobsViewProps> = ({
   selectedJobId,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [channelSearch, setChannelSearch] = useState('');
+  const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [selectedState, setSelectedState] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedExp, setSelectedExp] = useState<string>('all');
@@ -85,81 +94,172 @@ export const JobsView: React.FC<JobsViewProps> = ({
           Banking Jobs for Freshers
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Skip crowded job portals. Connect directly with hiring bank HRs across Uttar Pradesh, Bihar, Rajasthan, and Uttarakhand with guaranteed salary packages from <strong>₹1.5 Lacs to ₹3.5 Lacs per annum</strong>.
+          Skip crowded job portals. Connect directly with hiring bank HRs across all states of India with salary packages from <strong>₹1.5 Lacs to ₹3.5 Lacs per annum</strong>.
         </p>
       </div>
 
-      {/* 2. 4 OFFICIAL STATE-WISE WHATSAPP CHANNELS */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+      {/* 2. ALL INDIA STATE-WISE OFFICIAL WHATSAPP PLACEMENT CHANNELS */}
+      <section className="space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
               <h2 className="text-xl sm:text-2xl font-black text-[#001f5c]">
-                Official State WhatsApp Placement Channels
+                All-India State WhatsApp Placement Channels
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Live updates on fresher walk-in drives, local bank branch interviews, and exam notices.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Dedicated WhatsApp placement channels for every state across India plus a unified <strong>North East India</strong> channel. Tap any state to connect directly with our Official Placement WhatsApp (<strong>{OFFICIAL_PLACEMENT_WHATSAPP}</strong>).
             </p>
           </div>
-          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-            Live Daily Job Alerts
-          </span>
+          <a
+            href={getPlacementWhatsAppUrl('PAN India Banking Placement')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-2 text-xs font-black text-slate-950 bg-[#25D366] hover:bg-[#1EBE5D] px-4 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
+          >
+            <MessageCircle className="w-4 h-4 fill-slate-950 text-slate-950" />
+            <span>Official Placement WhatsApp: {OFFICIAL_PLACEMENT_WHATSAPP}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* 4 State Channel Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {WHATSAPP_CHANNELS.map((channel) => (
-            <div 
-              key={channel.id}
-              className="bg-white rounded-2xl p-5 card-shadow border border-slate-200 hover:border-emerald-500 card-shadow-hover flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                      Official Channel
-                    </span>
-                    <h3 className="text-lg font-black text-slate-900 mt-1">
-                      {channel.state}
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Active</span>
-                  </span>
-                </div>
+        {/* Channel Search & Region Filter */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div className="relative flex-grow max-w-md">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <input
+              type="text"
+              value={channelSearch}
+              onChange={(e) => setChannelSearch(e.target.value)}
+              placeholder="Search your state or city (e.g. Maharashtra, Assam, Gujarat, Pune)..."
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { id: 'all', label: `All States (${WHATSAPP_CHANNELS.length})` },
+              { id: 'North & Central', label: 'North & Central' },
+              { id: 'West', label: 'West' },
+              { id: 'South', label: 'South' },
+              { id: 'East', label: 'East' },
+              { id: 'North East India', label: 'North East India (8 States)' },
+            ].map((reg) => (
+              <button
+                key={reg.id}
+                onClick={() => setSelectedRegion(reg.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  selectedRegion === reg.id
+                    ? 'bg-[#001f5c] text-white shadow-xs'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300'
+                }`}
+              >
+                {reg.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {channel.description}
-                </p>
+        {/* State Channel Cards Grid */}
+        {(() => {
+          const filteredChannels = WHATSAPP_CHANNELS.filter((channel) => {
+            const q = channelSearch.trim().toLowerCase();
+            const matchesQuery =
+              !q ||
+              channel.state.toLowerCase().includes(q) ||
+              channel.cityFocus.toLowerCase().includes(q) ||
+              channel.description.toLowerCase().includes(q);
+            const matchesRegion = selectedRegion === 'all' || channel.region === selectedRegion;
+            return matchesQuery && matchesRegion;
+          });
 
-                <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-                  <span className="truncate">Key Cities: {channel.cityFocus}</span>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-emerald-700">
-                  ⚡ {channel.todayAlertsCount} Alerts Today
-                </span>
-
+          if (filteredChannels.length === 0) {
+            return (
+              <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 space-y-3">
+                <p className="text-sm font-bold text-slate-700">No matching state channel found for &ldquo;{channelSearch}&rdquo;.</p>
                 <a
-                  href={channel.channelUrl}
+                  href={getPlacementWhatsAppUrl(channelSearch || 'India')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-black text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-black text-xs cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
-                  <span>Join Channel</span>
+                  <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
+                  <span>Message Official Placement WhatsApp ({OFFICIAL_PLACEMENT_WHATSAPP})</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
+            );
+          }
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {filteredChannels.map((channel) => {
+                const isNorthEast = channel.id === 'north-east-india';
+                return (
+                  <div
+                    key={channel.id}
+                    className={`bg-white rounded-2xl p-4 sm:p-5 card-shadow border transition-all flex flex-col justify-between space-y-3.5 ${
+                      isNorthEast
+                        ? 'border-emerald-400 ring-2 ring-emerald-500/15 hover:border-emerald-600'
+                        : 'border-slate-200 hover:border-emerald-500'
+                    }`}
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded inline-block ${
+                            isNorthEast
+                              ? 'text-blue-800 bg-blue-50 border border-blue-200'
+                              : 'text-emerald-700 bg-emerald-50'
+                          }`}>
+                            {isNorthEast ? '8 States Combined • NE India' : 'Placement Channel'}
+                          </span>
+                          <h3 className="text-base sm:text-lg font-black text-slate-900 mt-1 leading-tight">
+                            {channel.state}
+                          </h3>
+                        </div>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                          <span>Active</span>
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                        {channel.description}
+                      </p>
+
+                      <div className="text-[11px] text-slate-500 flex items-start gap-1">
+                        <MapPin className="w-3 h-3 text-slate-400 shrink-0 mt-0.5" />
+                        <span className="line-clamp-2">{channel.cityFocus}</span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="text-[10px] text-slate-400 block leading-none">Placement WA</span>
+                        <span className="text-[11px] font-black text-slate-800 block mt-0.5">
+                          {OFFICIAL_PLACEMENT_WHATSAPP}
+                        </span>
+                      </div>
+
+                      <a
+                        href={channel.channelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-black text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                        title={`Connect with Official Placement WhatsApp (${OFFICIAL_PLACEMENT_WHATSAPP}) for ${channel.state}`}
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
+                        <span>Join Channel</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </section>
 
       {/* 3. SEARCH & MULTI-FILTER BAR */}
@@ -185,11 +285,12 @@ export const JobsView: React.FC<JobsViewProps> = ({
               onChange={(e) => setSelectedState(e.target.value)}
               className="w-full p-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-800"
             >
-              <option value="all">All Available States</option>
-              <option value="Uttar Pradesh">Uttar Pradesh</option>
-              <option value="Bihar">Bihar</option>
-              <option value="Rajasthan">Rajasthan</option>
-              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="all">All States</option>
+              {WHATSAPP_CHANNELS.map((ch) => (
+                <option key={ch.id} value={ch.state}>
+                  {ch.state}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -252,7 +353,19 @@ export const JobsView: React.FC<JobsViewProps> = ({
             <div className="p-12 text-center bg-white rounded-2xl card-shadow border border-slate-200 space-y-3">
               <Briefcase className="w-10 h-10 text-slate-300 mx-auto" />
               <h4 className="text-base font-bold text-slate-700">No matching fresher openings found</h4>
-              <p className="text-xs text-slate-500">Try resetting filters or checking your state WhatsApp channel for unlisted walk-in drives.</p>
+              <p className="text-xs text-slate-500">
+                Try resetting filters or connect with our Official Placement WhatsApp ({OFFICIAL_PLACEMENT_WHATSAPP}) for live state-wise walk-in drives.
+              </p>
+              <a
+                href={getPlacementWhatsAppUrl(selectedState === 'all' ? 'PAN India' : selectedState)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-black text-xs cursor-pointer"
+              >
+                <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
+                <span>Placement WhatsApp: {OFFICIAL_PLACEMENT_WHATSAPP}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           ) : (
             filteredJobs.map((job) => {
@@ -428,7 +541,13 @@ export const JobsView: React.FC<JobsViewProps> = ({
               key={item.id}
               className="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 group hover:shadow-lg transition-all"
             >
-              <div className="relative h-44 overflow-hidden bg-slate-100">
+              <a 
+                href={item.facebookLink || OFFICIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative h-44 overflow-hidden bg-slate-100 block group/photo cursor-pointer"
+                title="Click to view photo on BankPlus Facebook"
+              >
                 <img 
                   src={item.image} 
                   alt={item.caption}
@@ -443,7 +562,13 @@ export const JobsView: React.FC<JobsViewProps> = ({
                 <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-bold">
                   {item.tag}
                 </div>
-              </div>
+                <div className="absolute top-2.5 right-2.5 z-20">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-sm">
+                    <Facebook className="w-2.5 h-2.5 fill-white" />
+                    <span>Facebook</span>
+                  </span>
+                </div>
+              </a>
               <div className="p-3.5">
                 <p className="text-xs font-bold text-slate-800 leading-snug">
                   {item.caption}

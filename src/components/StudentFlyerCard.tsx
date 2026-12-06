@@ -89,6 +89,15 @@ export const StudentFlyerCard: React.FC<StudentFlyerCardProps> = ({
           {/* Student Profile Row */}
           <div className="flex items-center gap-3.5">
             <div className="relative shrink-0 group/avatar">
+              <a
+                href={story.facebookUrl || OFFICIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute -top-1.5 -left-1.5 p-1 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white shadow-xs z-10 hover:scale-110 transition-transform"
+                title="View photo on BankPlus Facebook"
+              >
+                <Facebook className="w-2.5 h-2.5 fill-white" />
+              </a>
               <img
                 src={photo}
                 alt={story.studentName}
@@ -152,7 +161,7 @@ export const StudentFlyerCard: React.FC<StudentFlyerCardProps> = ({
     );
   }
 
-  // POSTER VARIANT (Matches the authentic BankPlus Selection Poster flyer uploaded by the user!)
+  // POSTER VARIANT (Authentic BankPlus Selection Poster)
   return (
     <div 
       className={`relative bg-white rounded-3xl overflow-hidden card-shadow border border-slate-200/90 hover:border-[#003399] transition-all duration-300 group flex flex-col justify-between hover:shadow-xl ${className}`}
@@ -209,11 +218,23 @@ export const StudentFlyerCard: React.FC<StudentFlyerCardProps> = ({
           </a>
         </div>
 
-        {/* 2. FLYER CENTER: Student Portrait in Official Framed Container */}
+        {/* 2. FLYER CENTER: Student Portrait in Official Framed Container with Direct Facebook Link */}
         <div className="relative z-10 flex flex-col items-center justify-center my-auto py-2">
           <div className="relative group/photo">
             {/* Outer Glow Ring */}
             <div className="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-sky-400 via-blue-600 to-indigo-600 opacity-30 blur-xs group-hover/photo:opacity-60 transition-opacity"></div>
+
+            {/* Direct Facebook Link Badge on Top Left of Photo */}
+            <a
+              href={story.facebookUrl || OFFICIAL_FACEBOOK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute -top-2 -left-2 z-20 px-2 py-0.5 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white text-[9px] font-black shadow-md border border-white flex items-center gap-1 transition-transform hover:scale-110"
+              title="Click to view this candidate photo on Facebook"
+            >
+              <Facebook className="w-2.5 h-2.5 fill-white" />
+              <span>Facebook</span>
+            </a>
 
             {/* Inner Bordered Frame */}
             <div 

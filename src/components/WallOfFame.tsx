@@ -148,8 +148,8 @@ export const WallOfFame: React.FC<WallOfFameProps> = ({
             <div className="text-[11px] font-medium text-blue-200 uppercase tracking-wide">Banking Partners</div>
           </div>
           <div className="p-2 rounded-xl bg-white/10 backdrop-blur-xs">
-            <div className="text-xl sm:text-2xl font-black text-emerald-300">100%</div>
-            <div className="text-[11px] font-medium text-blue-200 uppercase tracking-wide">Selection Guarantee</div>
+            <div className="text-xl sm:text-2xl font-black text-emerald-300">Unlimited</div>
+            <div className="text-[11px] font-medium text-blue-200 uppercase tracking-wide">Training &amp; Interviews</div>
           </div>
           <div className="p-2 rounded-xl bg-white/10 backdrop-blur-xs">
             <div className="text-xl sm:text-2xl font-black text-blue-300">Daily</div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Play, Quote, Award, Building2, MapPin, CheckCircle2, Calendar, TrendingUp, Camera } from 'lucide-react';
+import { X, Play, Quote, Award, Building2, MapPin, CheckCircle2, Calendar, TrendingUp, Camera, Facebook, ExternalLink } from 'lucide-react';
 import { StudentSuccessStory } from '../types';
+import { OFFICIAL_FACEBOOK } from '../data/mockData';
 import { getCustomPhoto, saveCustomPhoto, compressImage } from '../utils/photoStorage';
 
 interface StoryModalProps {
@@ -67,8 +68,17 @@ export const StoryModal: React.FC<StoryModalProps> = ({
             <X className="w-5 h-5" />
           </button>
 
-          {/* Student Photo */}
+          {/* Student Photo with Facebook link */}
           <div className="relative shrink-0 group/modalphoto">
+            <a
+              href={story.facebookUrl || OFFICIAL_FACEBOOK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute -top-1.5 -left-1.5 p-1 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white shadow-xs z-10 hover:scale-110 transition-transform"
+              title="View student photo on BankPlus Facebook"
+            >
+              <Facebook className="w-2.5 h-2.5 fill-white" />
+            </a>
             <img 
               src={modalPhoto} 
               alt={story.studentName}
@@ -136,9 +146,22 @@ export const StoryModal: React.FC<StoryModalProps> = ({
               <h4 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Video Journey Interview ({story.videoDuration || '3m 15s'})
               </h4>
-              <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
-                <Award className="w-3 h-3" /> Verified Candidate
-              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={story.facebookUrl || OFFICIAL_FACEBOOK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] font-bold text-[#1877F2] hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-md border border-blue-200 transition-colors flex items-center gap-1"
+                  title="Watch full video on Facebook"
+                >
+                  <Facebook className="w-2.5 h-2.5 fill-[#1877F2]" />
+                  <span>Facebook Video</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+                <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                  <Award className="w-3 h-3" /> Verified Candidate
+                </span>
+              </div>
             </div>
 
             <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-video sm:max-h-56 w-full flex items-center justify-center group shadow-inner">
@@ -149,13 +172,26 @@ export const StoryModal: React.FC<StoryModalProps> = ({
               />
 
               {!isPlayingVideo ? (
-                <button
-                  onClick={() => setIsPlayingVideo(true)}
-                  className="absolute z-10 w-12 h-12 rounded-full bg-[#ffcc00] hover:bg-[#e6b800] text-slate-950 flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 cursor-pointer"
-                  aria-label="Play Interview Video"
-                >
-                  <Play className="w-5 h-5 fill-slate-950 ml-0.5" />
-                </button>
+                <div className="absolute z-10 flex flex-col items-center gap-2">
+                  <button
+                    onClick={() => setIsPlayingVideo(true)}
+                    className="w-12 h-12 rounded-full bg-[#ffcc00] hover:bg-[#e6b800] text-slate-950 flex items-center justify-center shadow-xl transition-transform hover:scale-110 cursor-pointer"
+                    aria-label="Play Interview Video"
+                  >
+                    <Play className="w-5 h-5 fill-slate-950 ml-0.5" />
+                  </button>
+                  <a
+                    href={story.facebookUrl || OFFICIAL_FACEBOOK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-md flex items-center gap-1 hover:scale-105 transition-transform"
+                    title="Watch on official Facebook page"
+                  >
+                    <Facebook className="w-3 h-3 fill-white" />
+                    <span>Watch on Facebook</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 text-white space-y-1.5 bg-slate-950/80">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></div>
@@ -165,12 +201,23 @@ export const StoryModal: React.FC<StoryModalProps> = ({
                   <p className="text-[11px] text-slate-300 max-w-sm">
                     &quot;The ex-banker panel taught me how to handle tricky questions about gap years and non-commerce background.&quot;
                   </p>
-                  <button 
-                    onClick={() => setIsPlayingVideo(false)}
-                    className="mt-1 text-[11px] text-slate-300 hover:text-white underline cursor-pointer"
-                  >
-                    Pause Video
-                  </button>
+                  <div className="flex items-center gap-2 pt-1">
+                    <a
+                      href={story.facebookUrl || OFFICIAL_FACEBOOK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                    >
+                      <Facebook className="w-3 h-3 fill-white" />
+                      <span>Watch on Facebook Page</span>
+                    </a>
+                    <button 
+                      onClick={() => setIsPlayingVideo(false)}
+                      className="text-[11px] text-slate-300 hover:text-white underline cursor-pointer"
+                    >
+                      Pause Video
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

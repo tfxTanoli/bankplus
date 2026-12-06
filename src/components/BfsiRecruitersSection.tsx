@@ -136,7 +136,7 @@ export const BfsiRecruitersSection: React.FC<BfsiRecruitersSectionProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <div className="inline-flex items-center gap-1.5 text-xs text-emerald-800 font-bold bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>100% Unlimited Interview Guarantee until Placement</span>
+            <span>Unlimited Training + Unlimited Interviews till Selection</span>
           </div>
           <button
             onClick={() => onOpenEnquiry()}

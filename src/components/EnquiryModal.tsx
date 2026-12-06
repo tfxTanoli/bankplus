@@ -151,17 +151,23 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   >
                     <option value="Kanpur">Kanpur (Registered Office: Civil Lines 208001)</option>
                     <option value="Gurugram">Gurugram (Corporate Office: JMD Megapolis)</option>
-                    <option value="Siwan">Siwan (Open Now ALC)</option>
-                    <option value="Saharanpur">Saharanpur (Open Now ALC)</option>
-                    <option value="Budaun">Budaun (Open Now ALC)</option>
-                    <option value="Rudrapur">Rudrapur (Open Now ALC)</option>
-                    <option value="Bharatpur">Bharatpur (Open Now ALC)</option>
-                    <option value="Dineshpur">Dineshpur (Open Now ALC)</option>
-                    <option value="Varanasi">Varanasi (Open Now ALC)</option>
-                    <option value="Farrukhabad">Farrukhabad (Coming Soon)</option>
-                    <option value="Gorakhpur">Gorakhpur (Coming Soon)</option>
-                    <option value="Bareilly">Bareilly (Coming Soon)</option>
-                    <option value="Unnao">Unnao (Coming Soon)</option>
+                    <option value="Siwan">Siwan (Open Now ALC - Ekma, Saran)</option>
+                    <option value="Saharanpur">Saharanpur (Open Now ALC - Sidhant Nagar)</option>
+                    <option value="Budaun">Budaun (Open Now ALC - Faizganj Behta)</option>
+                    <option value="Rudrapur">Rudrapur (Open Now ALC - Awas Vikas)</option>
+                    <option value="Bharatpur">Bharatpur (Open Now ALC - Kila Rd)</option>
+                    <option value="Jaipur">Jaipur (Open Now ALC - Sec 11)</option>
+                    <option value="Dehradun">Dehradun (Open Now ALC - Nehru Colony)</option>
+                    <option value="Sirohi">Sirohi (Open Now ALC - Palace Rd)</option>
+                    <option value="Farukhabad">Farukhabad (Open Now ALC - Asgar Rd)</option>
+                    <option value="Dineshpur">Dineshpur (Open Now ALC - Gularbhoj Rd)</option>
+                    <option value="Varanasi">Varanasi (Open Now ALCs - Paharia & Ramkatora)</option>
+                    <option value="Bhilwara">Bhilwara (Open Now ALC - Azad Nagar)</option>
+                    <option value="Jodhpur">Jodhpur (Open Now ALC - Kudi Bhagtasni)</option>
+                    <option value="Jhansi">Jhansi (Open Now ALC - Rani Mahal Rd)</option>
+                    <option value="Bareilly">Bareilly (Coming Soon ALC)</option>
+                    <option value="Unnao">Unnao (Coming Soon ALC)</option>
+                    <option value="Gorakhpur">Gorakhpur (Coming Soon ALC)</option>
                     <option value="Other City (PAN India)">Other City (PAN India Online/Hybrid)</option>
                   </select>
                 </div>

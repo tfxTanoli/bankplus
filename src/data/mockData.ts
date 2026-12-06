@@ -11,13 +11,19 @@ export const OFFICIAL_CONTACT_PHONE_RAW = '01169290964';
 export const OFFICIAL_EMAIL = 'info@bankplus.in';
 export const OFFICIAL_ALC_WHATSAPP = '011-69290447';
 export const OFFICIAL_ALC_WHATSAPP_RAW = '911169290447';
+export const OFFICIAL_PLACEMENT_WHATSAPP = '011-69312995';
+export const OFFICIAL_PLACEMENT_WHATSAPP_RAW = '911169312995';
+export const getPlacementWhatsAppUrl = (stateName: string) =>
+  `https://wa.me/${OFFICIAL_PLACEMENT_WHATSAPP_RAW}?text=${encodeURIComponent(
+    `Hi BankPlus Official Placement Desk, I want to join the ${stateName} WhatsApp Placement Channel for banking job alerts.`
+  )}`;
 export const ALC_SIGN_UP_FEE = '₹51,000';
 export const ALC_ROYALTY_FEE = '₹1,500/Student Login';
 export const OFFICIAL_FACEBOOK = 'https://www.facebook.com/bankpluslearning/';
 export const OFFICIAL_FACEBOOK_HANDLE = '@bankpluslearning';
 export const OFFICIAL_YOUTUBE = 'https://www.youtube.com/@BankplusLearning';
 export const OFFICIAL_YOUTUBE_HANDLE = '@BankplusLearning';
-export const SELECTION_GUARANTEE_STATEMENT = '100% Selection Guarantee = Unlimited Training + Unlimited Interviews till Selection';
+export const SELECTION_GUARANTEE_STATEMENT = 'Unlimited Training + Unlimited Interviews till Selection';
 export const PLAY_STORE_APP_NAME = 'BankPlus Learning Portal';
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=co.lynde.hexqy';
 export const REGISTERED_OFFICE = '16/19 C2 Civil Lines Kanpur 208001';
@@ -25,19 +31,25 @@ export const CORPORATE_OFFICE = 'JMD Megapolis, Udyog Vihar, Gurugram';
 
 export const ALC_OPEN_NOW_LIST = [
   'Bharatpur',
+  'Jaipur',
+  'Jodhpur',
+  'Bhilwara',
+  'Sirohi',
+  'Dehradun',
   'Rudrapur',
-  'Budaun',
-  'Saharanpur',
-  'Siwan',
   'Dineshpur',
-  'Varanasi'
+  'Saharanpur',
+  'Budaun',
+  'Farukhabad',
+  'Jhansi',
+  'Varanasi',
+  'Siwan'
 ];
 
 export const ALC_COMING_SOON_LIST = [
-  'Farrukhabad',
-  'Gorakhpur',
   'Bareilly',
-  'Unnao'
+  'Unnao',
+  'Gorakhpur'
 ];
 
 export const STATS_DATA = [
@@ -50,16 +62,16 @@ export const STATS_DATA = [
 export const PROGRAMS: Program[] = [
   {
     id: 'flagship-hybrid',
-    title: 'Govt + Pvt Banking Selection Guarantee',
+    title: 'Govt + Pvt Banking Hybrid Program',
     category: 'hybrid',
     badge: 'MOST POPULAR',
     isPopular: true,
-    tagline: 'Prepare for both Government exams & Private banking interviews on one unified platform with 100% placement assurance.',
+    tagline: 'Prepare for both Government exams & Private banking interviews on one unified platform with Unlimited Training + Unlimited Interviews till Selection.',
     duration: '90 Days Intensive (Unlimited Till Selection)',
     mode: 'Offline & Online',
     selectionGuarantee: true,
     admissionStatus: 'Direct Batch Enrollment (Scholarships Available)',
-    usp: '100% Selection Guarantee = Unlimited Training + Unlimited Interviews till Selection',
+    usp: 'Unlimited Training + Unlimited Interviews till Selection',
     targetRoles: ['IBPS PO / Clerk', 'SBI Assistant / PO', 'HDFC / ICICI Assistant Manager', 'Axis Bank Relationship Executive'],
     eligibility: 'Graduate in any discipline (Final year students eligible). Age: 20-28 years.',
     features: [
@@ -68,7 +80,7 @@ export const PROGRAMS: Program[] = [
       'Exclusive Direct Interview Drives at BankPlus Partner Centres',
       '1,000+ Topic Tests, Sectional Speed Drills & Computer Lab simulations',
       'Personality Grooming, Spoken English & Corporate Etiquette Training',
-      '100% Selection Guarantee: Unlimited Training + Unlimited Interviews till Selection'
+      'Unlimited Training + Unlimited Interviews till Selection'
     ],
     modules: [
       {
@@ -143,19 +155,19 @@ export const PROGRAMS: Program[] = [
     category: 'private',
     badge: 'IMMEDIATE EMPLOYMENT',
     isPopular: false,
-    tagline: 'Fast-track job-oriented program for immediate placement in HDFC, ICICI, Axis, Kotak, and leading NBFCs with 100% Selection Guarantee.',
+    tagline: 'Fast-track job-oriented program for immediate placement in HDFC, ICICI, Axis, Kotak, and leading NBFCs with Unlimited Training + Unlimited Interviews till Selection.',
     duration: '90 Days Intensive (Unlimited Till Selection)',
     mode: 'Offline & Online',
     selectionGuarantee: true,
     admissionStatus: 'Next Placement Cohort Starts Monday',
-    usp: '100% Selection Guarantee = Unlimited Training + Unlimited Interviews till Selection',
+    usp: 'Unlimited Training + Unlimited Interviews till Selection',
     targetRoles: ['Customer Service Officer (CSO)', 'Relationship Manager (Retail Assets)', 'Branch Sales Officer (BSO)', 'Credit Underwriter Executive'],
     eligibility: 'Graduate with 50%+ marks. Age 20 to 26 years.',
     features: [
       'Direct HR tie-ups with top 15 Private Banks & Small Finance Banks',
       'Practical training on Finnacle / Flexcube core banking simulation software',
       'Customer Relationship Management & High-Value CASA cross-selling skills',
-      '100% Selection Guarantee: Unlimited Training + Unlimited Interviews till Selection',
+      'Unlimited Training + Unlimited Interviews till Selection',
       'Offer letter hand-holding and salary negotiation assistance'
     ],
     modules: [
@@ -187,50 +199,275 @@ export const WHATSAPP_CHANNELS: WhatsAppChannel[] = [
   {
     id: 'up',
     state: 'Uttar Pradesh',
-    cityFocus: 'Kanpur, Lucknow, Varanasi, Prayagraj, Agra, Gorakhpur',
+    region: 'North & Central',
+    cityFocus: 'Kanpur, Lucknow, Varanasi, Prayagraj, Saharanpur, Budaun, Jhansi, Farukhabad, Noida',
     membersCount: '48,500+ Members',
     verifiedActive: true,
     todayAlertsCount: 6,
     bgGradient: 'from-blue-900 to-indigo-800',
-    channelLink: 'https://whatsapp.com/channel/0029Vb3Om4eKQuJM2jeuDA2y',
-    channelUrl: 'https://whatsapp.com/channel/0029Vb3Om4eKQuJM2jeuDA2y',
-    description: 'Instant daily notifications for UP Gramin Bank, SBI Lucknow Circle, HDFC, and private banking walk-ins across UP.'
+    channelLink: getPlacementWhatsAppUrl('Uttar Pradesh'),
+    channelUrl: getPlacementWhatsAppUrl('Uttar Pradesh'),
+    description: 'Daily updates for UP Gramin Bank, SBI Lucknow Circle, HDFC, ICICI, Axis & fresher walk-ins across UP.'
   },
   {
     id: 'bihar',
     state: 'Bihar',
-    cityFocus: 'Patna, Muzaffarpur, Gaya, Bhagalpur, Siwan, Darbhanga',
+    region: 'East',
+    cityFocus: 'Patna, Siwan, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia',
     membersCount: '34,200+ Members',
     verifiedActive: true,
     todayAlertsCount: 4,
     bgGradient: 'from-emerald-900 to-teal-800',
-    channelLink: 'https://whatsapp.com/channel/0029VbDyY3CJ93wPtUW5rb3e',
-    channelUrl: 'https://whatsapp.com/channel/0029VbDyY3CJ93wPtUW5rb3e',
-    description: 'Dakshin Bihar Gramin Bank, Uttar Bihar Gramin Bank, Bandhan Bank, and Axis Bank recruitment updates.'
+    channelLink: getPlacementWhatsAppUrl('Bihar'),
+    channelUrl: getPlacementWhatsAppUrl('Bihar'),
+    description: 'Dakshin Bihar Gramin Bank, Uttar Bihar Gramin Bank, Bandhan Bank, and private banking drives in Bihar.'
   },
   {
     id: 'rajasthan',
     state: 'Rajasthan',
-    cityFocus: 'Jaipur, Jodhpur, Kota, Udaipur, Bharatpur, Bikaner',
+    region: 'West',
+    cityFocus: 'Jaipur, Jodhpur, Bharatpur, Bhilwara, Sirohi, Kota, Udaipur, Ajmer',
     membersCount: '28,900+ Members',
     verifiedActive: true,
     todayAlertsCount: 5,
     bgGradient: 'from-amber-900 to-yellow-800',
-    channelLink: 'https://whatsapp.com/channel/0029VbCNd6K2P59pBWI5Cz3H',
-    channelUrl: 'https://whatsapp.com/channel/0029VbCNd6K2P59pBWI5Cz3H',
-    description: 'AU Small Finance Bank HQ drives, Rajasthan Marudhara Gramin Bank, and private banking vacancies.'
+    channelLink: getPlacementWhatsAppUrl('Rajasthan'),
+    channelUrl: getPlacementWhatsAppUrl('Rajasthan'),
+    description: 'AU Small Finance Bank, Rajasthan Marudhara Gramin Bank, HDFC, and private bank openings across Rajasthan.'
   },
   {
     id: 'uttarakhand',
     state: 'Uttarakhand',
-    cityFocus: 'Dehradun, Rudrapur, Haridwar, Haldwani, Dineshpur',
+    region: 'North & Central',
+    cityFocus: 'Dehradun, Rudrapur, Dineshpur, Haridwar, Haldwani, Roorkee, Kashipur',
     membersCount: '22,400+ Members',
     verifiedActive: true,
     todayAlertsCount: 4,
     bgGradient: 'from-sky-900 to-blue-800',
-    channelLink: 'https://whatsapp.com/channel/0029Vb7J2GTEAKW5WiUwde0A',
-    channelUrl: 'https://whatsapp.com/channel/0029Vb7J2GTEAKW5WiUwde0A',
-    description: 'Uttarakhand Gramin Bank, SBI Dehradun Circle, and state private banking placement walk-ins.'
+    channelLink: getPlacementWhatsAppUrl('Uttarakhand'),
+    channelUrl: getPlacementWhatsAppUrl('Uttarakhand'),
+    description: 'Uttarakhand Gramin Bank, SBI Dehradun Circle, and branch placement walk-in alerts across Uttarakhand.'
+  },
+  {
+    id: 'haryana',
+    state: 'Haryana',
+    region: 'North & Central',
+    cityFocus: 'Gurugram (Delhi NCR), Faridabad, Panipat, Ambala, Rohtak, Hisar, Karnal',
+    membersCount: '19,800+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-indigo-900 to-blue-800',
+    channelLink: getPlacementWhatsAppUrl('Haryana'),
+    channelUrl: getPlacementWhatsAppUrl('Haryana'),
+    description: 'Direct corporate & branch banking interviews across Haryana, Gurugram & Delhi NCR financial hubs.'
+  },
+  {
+    id: 'punjab',
+    state: 'Punjab',
+    region: 'North & Central',
+    cityFocus: 'Chandigarh, Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda, Mohali',
+    membersCount: '17,400+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 4,
+    bgGradient: 'from-blue-900 to-cyan-800',
+    channelLink: getPlacementWhatsAppUrl('Punjab'),
+    channelUrl: getPlacementWhatsAppUrl('Punjab'),
+    description: 'Punjab National Bank, Punjab Gramin Bank, HDFC, ICICI & Axis Bank fresher drives across Punjab.'
+  },
+  {
+    id: 'himachal-pradesh',
+    state: 'Himachal Pradesh',
+    region: 'North & Central',
+    cityFocus: 'Shimla, Kangra, Solan, Mandi, Una, Hamirpur, Baddi',
+    membersCount: '9,600+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 3,
+    bgGradient: 'from-teal-900 to-emerald-800',
+    channelLink: getPlacementWhatsAppUrl('Himachal Pradesh'),
+    channelUrl: getPlacementWhatsAppUrl('Himachal Pradesh'),
+    description: 'HP State Co-operative Bank, Himachal Pradesh Gramin Bank & retail banking openings across HP.'
+  },
+  {
+    id: 'madhya-pradesh',
+    state: 'Madhya Pradesh',
+    region: 'North & Central',
+    cityFocus: 'Bhopal, Indore, Gwalior, Jabalpur, Ujjain, Rewa, Sagar',
+    membersCount: '24,100+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-slate-900 to-blue-900',
+    channelLink: getPlacementWhatsAppUrl('Madhya Pradesh'),
+    channelUrl: getPlacementWhatsAppUrl('Madhya Pradesh'),
+    description: 'Madhya Pradesh Gramin Bank, Madhyanchal Gramin Bank, and private banking branch drives across MP.'
+  },
+  {
+    id: 'chhattisgarh',
+    state: 'Chhattisgarh',
+    region: 'North & Central',
+    cityFocus: 'Raipur, Bilaspur, Durg, Bhilai, Korba, Rajnandgaon',
+    membersCount: '11,200+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 3,
+    bgGradient: 'from-emerald-900 to-green-800',
+    channelLink: getPlacementWhatsAppUrl('Chhattisgarh'),
+    channelUrl: getPlacementWhatsAppUrl('Chhattisgarh'),
+    description: 'Chhattisgarh Rajya Gramin Bank, Axis Bank, HDFC Bank & SFB fresher recruitment updates.'
+  },
+  {
+    id: 'maharashtra',
+    state: 'Maharashtra',
+    region: 'West',
+    cityFocus: 'Mumbai, Pune, Nagpur, Nashik, Aurangabad, Thane, Kolhapur',
+    membersCount: '38,700+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 7,
+    bgGradient: 'from-blue-950 to-indigo-900',
+    channelLink: getPlacementWhatsAppUrl('Maharashtra'),
+    channelUrl: getPlacementWhatsAppUrl('Maharashtra'),
+    description: 'Mumbai & Pune BFSI HQ hiring drives, Maharashtra Gramin Bank, ICICI, HDFC, Kotak & NBFC openings.'
+  },
+  {
+    id: 'gujarat',
+    state: 'Gujarat',
+    region: 'West',
+    cityFocus: 'Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Bhavnagar',
+    membersCount: '26,300+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-amber-900 to-orange-800',
+    channelLink: getPlacementWhatsAppUrl('Gujarat'),
+    channelUrl: getPlacementWhatsAppUrl('Gujarat'),
+    description: 'Saurashtra Gramin Bank, Baroda Gujarat Gramin Bank, GIFT City BFSI & private bank branch drives.'
+  },
+  {
+    id: 'goa',
+    state: 'Goa',
+    region: 'West',
+    cityFocus: 'Panaji, Margao, Vasco da Gama, Mapusa, Ponda',
+    membersCount: '5,400+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 2,
+    bgGradient: 'from-cyan-900 to-sky-800',
+    channelLink: getPlacementWhatsAppUrl('Goa'),
+    channelUrl: getPlacementWhatsAppUrl('Goa'),
+    description: 'Goa State Co-op Bank, HDFC, ICICI, Federal Bank & retail banking walk-in updates across Goa.'
+  },
+  {
+    id: 'west-bengal',
+    state: 'West Bengal',
+    region: 'East',
+    cityFocus: 'Kolkata, Siliguri, Durgapur, Asansol, Howrah, Kharagpur',
+    membersCount: '29,500+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-blue-900 to-sky-800',
+    channelLink: getPlacementWhatsAppUrl('West Bengal'),
+    channelUrl: getPlacementWhatsAppUrl('West Bengal'),
+    description: 'Bandhan Bank HQ drives, Bangiya Gramin Vikash Bank, UCO/SBI Circle & private bank jobs in WB.'
+  },
+  {
+    id: 'jharkhand',
+    state: 'Jharkhand',
+    region: 'East',
+    cityFocus: 'Ranchi, Jamshedpur, Dhanbad, Bokaro, Hazaribagh, Deoghar',
+    membersCount: '15,800+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 4,
+    bgGradient: 'from-emerald-900 to-cyan-800',
+    channelLink: getPlacementWhatsAppUrl('Jharkhand'),
+    channelUrl: getPlacementWhatsAppUrl('Jharkhand'),
+    description: 'Jharkhand Rajya Gramin Bank, Axis, HDFC, Bandhan Bank & NBFC fresher placement drives.'
+  },
+  {
+    id: 'odisha',
+    state: 'Odisha',
+    region: 'East',
+    cityFocus: 'Bhubaneswar, Cuttack, Rourkela, Berhampur, Sambalpur, Puri',
+    membersCount: '18,200+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 4,
+    bgGradient: 'from-indigo-900 to-sky-800',
+    channelLink: getPlacementWhatsAppUrl('Odisha'),
+    channelUrl: getPlacementWhatsAppUrl('Odisha'),
+    description: 'Odisha Gramya Bank, Utkal Grameen Bank, SBI Bhubaneswar Circle & private sector banking openings.'
+  },
+  {
+    id: 'karnataka',
+    state: 'Karnataka',
+    region: 'South',
+    cityFocus: 'Bengaluru, Mysuru, Mangaluru, Hubballi-Dharwad, Belagavi, Kalaburagi',
+    membersCount: '31,400+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 6,
+    bgGradient: 'from-blue-950 to-blue-800',
+    channelLink: getPlacementWhatsAppUrl('Karnataka'),
+    channelUrl: getPlacementWhatsAppUrl('Karnataka'),
+    description: 'Bengaluru BFSI & Fintech drives, Karnataka Gramin Bank, Canara Circle, HDFC & ICICI openings.'
+  },
+  {
+    id: 'tamil-nadu',
+    state: 'Tamil Nadu',
+    region: 'South',
+    cityFocus: 'Chennai, Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli',
+    membersCount: '27,900+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-slate-900 to-indigo-900',
+    channelLink: getPlacementWhatsAppUrl('Tamil Nadu'),
+    channelUrl: getPlacementWhatsAppUrl('Tamil Nadu'),
+    description: 'Karur Vysya, City Union, Indian Bank, Tamil Nadu Grama Bank & Chennai private bank hiring alerts.'
+  },
+  {
+    id: 'telangana',
+    state: 'Telangana',
+    region: 'South',
+    cityFocus: 'Hyderabad, Warangal, Nizamabad, Karimnagar, Khammam',
+    membersCount: '23,600+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 5,
+    bgGradient: 'from-indigo-950 to-purple-900',
+    channelLink: getPlacementWhatsAppUrl('Telangana'),
+    channelUrl: getPlacementWhatsAppUrl('Telangana'),
+    description: 'Hyderabad Banking & Back-Office operations, Telangana Grameena Bank, HDFC, Axis & Kotak drives.'
+  },
+  {
+    id: 'andhra-pradesh',
+    state: 'Andhra Pradesh',
+    region: 'South',
+    cityFocus: 'Visakhapatnam, Vijayawada, Guntur, Tirupati, Rajahmundry, Kurnool',
+    membersCount: '20,100+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 4,
+    bgGradient: 'from-sky-950 to-blue-900',
+    channelLink: getPlacementWhatsAppUrl('Andhra Pradesh'),
+    channelUrl: getPlacementWhatsAppUrl('Andhra Pradesh'),
+    description: 'Andhra Pradesh Grameena Vikas Bank, Saptagiri Grameena Bank & retail branch openings across AP.'
+  },
+  {
+    id: 'kerala',
+    state: 'Kerala',
+    region: 'South',
+    cityFocus: 'Kochi, Thiruvananthapuram, Kozhikode, Thrissur, Kollam, Kannur',
+    membersCount: '16,500+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 4,
+    bgGradient: 'from-emerald-950 to-teal-800',
+    channelLink: getPlacementWhatsAppUrl('Kerala'),
+    channelUrl: getPlacementWhatsAppUrl('Kerala'),
+    description: 'Federal Bank, South Indian Bank, CSB Bank, Kerala Gramin Bank & private bank vacancies in Kerala.'
+  },
+  {
+    id: 'north-east-india',
+    state: 'North East India',
+    region: 'North East India',
+    cityFocus: 'Assam (Guwahati), Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura',
+    membersCount: '21,900+ Members',
+    verifiedActive: true,
+    todayAlertsCount: 6,
+    bgGradient: 'from-emerald-900 to-indigo-900',
+    channelLink: getPlacementWhatsAppUrl('North East India (Assam, Arunachal, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim & Tripura)'),
+    channelUrl: getPlacementWhatsAppUrl('North East India (Assam, Arunachal, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim & Tripura)'),
+    description: 'Single unified North East channel covering Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim & Tripura banking drives.'
   }
 ];
 
@@ -432,7 +669,7 @@ export const SUCCESS_STORIES: StudentSuccessStory[] = [
     roleDesignation: 'Credit Officer',
     salaryPackage: '₹6.2 LPA (CTC)',
     hometown: 'Varanasi, Uttar Pradesh',
-    programTaken: 'Govt + Pvt Selection Guarantee (Hybrid)',
+    programTaken: 'Govt + Pvt Hybrid Program',
     yearPlaced: 'Batch 2024-25',
     shortQuote: 'BankPlus is the only institute that teaches live balance-sheet auditing and CIBIL risk calculation before the interview.',
     fullJourney: 'Credit underwriting requires deep financial statement analysis. BankPlus mentors, who were former Chief Managers at nationalized banks, analyzed real SME financial reports with us line-by-line. In the Axis Bank final panel interview, my thorough answers on Working Capital ratios and GST audit trails resulted in an instant offer.',
@@ -846,7 +1083,7 @@ export const SUCCESS_STORIES: StudentSuccessStory[] = [
     roleDesignation: 'Junior Associate',
     salaryPackage: '₹5.5 LPA (CTC)',
     hometown: 'Kanpur, Uttar Pradesh',
-    programTaken: 'Govt + Pvt Selection Guarantee (Hybrid)',
+    programTaken: 'Govt + Pvt Hybrid Program',
     yearPlaced: 'Batch 2024-25',
     shortQuote: 'Cleared SBI Junior Associate in my very first attempt with the guidance of BankPlus retired DGM mentors.',
     fullJourney: 'My lifelong dream was to wear the SBI lanyard. BankPlus speed mathematics drills, computer lab timed practice tests, and daily current affairs digests made all the difference in cracking Prelims and Mains with high marks.',
@@ -889,52 +1126,20 @@ export const CENTRES: CentreLocation[] = [
     mapCoords: { x: 182, y: 213 }
   },
   {
-    id: 'alc-bharatpur',
-    city: 'Bharatpur',
-    state: 'Rajasthan',
+    id: 'alc-siwan',
+    city: 'Siwan',
+    state: 'Bihar',
     isHQ: false,
     isComingSoon: false,
-    branchName: 'Bharatpur ALC',
-    fullAddress: 'H.no-16, Vedhay Kaur Colony, Kila Rd, near town hall, Basant vihar, bagichi, Bharatpur, Rajasthan 321001',
+    branchName: 'Siwan ALC',
+    fullAddress: 'House No. 253 Block Road Ekma, Ekma, Saran, SARAN, Bihar, India, 841208',
     centerHead: 'Centre In-charge',
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
-    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&auto=format&fit=crop&q=80',
-    mapCoords: { x: 190, y: 240 }
-  },
-  {
-    id: 'alc-rudrapur',
-    city: 'Rudrapur',
-    state: 'Uttarakhand',
-    isHQ: false,
-    isComingSoon: false,
-    branchName: 'Rudrapur ALC',
-    fullAddress: '181/4, Ring Rd, near DTDC, Awas Vikas, char sahib, Rudrapur, Uttarakhand 263153',
-    centerHead: 'Centre In-charge',
-    phone: '011-69290447',
-    email: 'alc@bankplus.in',
-    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80',
-    mapCoords: { x: 237, y: 202 }
-  },
-  {
-    id: 'alc-budaun',
-    city: 'Budaun',
-    state: 'Uttar Pradesh',
-    isHQ: false,
-    isComingSoon: false,
-    branchName: 'Budaun ALC',
-    fullAddress: 'Faizganj Behta, Budaun district, Uttar Pradesh, Pin Code: 243632',
-    centerHead: 'Centre In-charge',
-    phone: '011-69290447',
-    email: 'alc@bankplus.in',
-    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
-    image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&auto=format&fit=crop&q=80',
-    mapCoords: { x: 226, y: 224 }
+    facilities: ['Authorized Learning Centre', 'CBT Test Terminals', 'Admissions Desk'],
+    image: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 348, y: 262 }
   },
   {
     id: 'alc-saharanpur',
@@ -948,25 +1153,121 @@ export const CENTRES: CentreLocation[] = [
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
+    facilities: ['Authorized Learning Centre', 'Classroom Prep Lab', 'Doubt Clearance'],
     image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&auto=format&fit=crop&q=80',
     mapCoords: { x: 194, y: 180 }
   },
   {
-    id: 'alc-siwan',
-    city: 'Siwan',
-    state: 'Bihar',
+    id: 'alc-budaun',
+    city: 'Budaun',
+    state: 'Uttar Pradesh',
     isHQ: false,
     isComingSoon: false,
-    branchName: 'Siwan ALC',
-    fullAddress: 'House No. 253 Block Road Ekma, Ekma, Saran, SARAN, Bihar, India, 841208',
+    branchName: 'Budaun ALC',
+    fullAddress: 'Faizganj Behta, Budaun district, Uttar Pradesh, Pin Code: 243632',
     centerHead: 'Centre In-charge',
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
-    image: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&auto=format&fit=crop&q=80',
-    mapCoords: { x: 348, y: 262 }
+    facilities: ['Authorized Learning Centre', 'Speed Maths Lab', 'Offline Batches'],
+    image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 226, y: 224 }
+  },
+  {
+    id: 'alc-rudrapur',
+    city: 'Rudrapur',
+    state: 'Uttarakhand',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Rudrapur ALC',
+    fullAddress: '181/4, Ring Rd, near DTDC, Awas Vikas, char sahib, Rudrapur, Uttarakhand 263153',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Interview Guidance', 'CBT Mock Lab'],
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 237, y: 202 }
+  },
+  {
+    id: 'alc-bharatpur',
+    city: 'Bharatpur',
+    state: 'Rajasthan',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Bharatpur ALC',
+    fullAddress: 'H.no-16, Vedhay Kaur Colony, Kila Rd, near town hall, Basant vihar, bagichi, Bharatpur, Rajasthan 321001',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Interactive Classroom', 'Library Access'],
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 190, y: 240 }
+  },
+  {
+    id: 'alc-jaipur',
+    city: 'Jaipur',
+    state: 'Rajasthan',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Jaipur ALC',
+    fullAddress: 'Rama krishna apartment B-Block Sec 11 (302020)',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Smart Classroom', 'Mock Interview Room', 'CBT Lab'],
+    image: 'https://images.unsplash.com/photo-1562774053-701939374585?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 160, y: 235 }
+  },
+  {
+    id: 'alc-dehradun',
+    city: 'Dehradun',
+    state: 'Uttarakhand',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Dehradun ALC',
+    fullAddress: 'E-131 Nehru colony Behind LIC Dehradun (248001)',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Specialized Banking Lab', 'Group Discussion Suite'],
+    image: 'https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 198, y: 165 }
+  },
+  {
+    id: 'alc-sirohi',
+    city: 'Sirohi',
+    state: 'Rajasthan',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Sirohi ALC',
+    fullAddress: 'Palace road Sirohi (307001)',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Digital Terminal Access', 'Doubt Counter'],
+    image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 125, y: 288 }
+  },
+  {
+    id: 'alc-farukhabad',
+    city: 'Farukhabad',
+    state: 'Uttar Pradesh',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Farukhabad ALC',
+    fullAddress: 'Asgar road Farukhabad',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Computer Speed Drills', 'Admissions Cell'],
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 241, y: 239 }
   },
   {
     id: 'alc-dineshpur',
@@ -975,46 +1276,94 @@ export const CENTRES: CentreLocation[] = [
     isHQ: false,
     isComingSoon: false,
     branchName: 'Dineshpur ALC',
-    fullAddress: 'Elite Institute, Dineshpur udham singh nagar, Uttrakhand 263160',
+    fullAddress: 'Gularbhoj road, near power house, Dineshpur',
     centerHead: 'Centre In-charge',
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
+    facilities: ['Authorized Learning Centre', 'Offline Batch Facility', 'Reading Room'],
     image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&auto=format&fit=crop&q=80',
     mapCoords: { x: 226, y: 194 }
   },
   {
-    id: 'alc-varanasi',
+    id: 'alc-varanasi-paharia',
     city: 'Varanasi',
     state: 'Uttar Pradesh',
     isHQ: false,
     isComingSoon: false,
-    branchName: 'Varanasi ALC',
-    fullAddress: 'JP Memorial trust, SA-61186, M -4 paharia, sarnath, varansi, 221007',
+    branchName: 'Varanasi ALC (Paharia - Sarnath)',
+    fullAddress: 'SA-6/186 M-4 Paharia sarnath (22100) VARANASI',
     centerHead: 'Centre In-charge',
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre'],
+    facilities: ['Authorized Learning Centre', 'CBT Test Lab', 'Interview Panel Chambers'],
     image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&auto=format&fit=crop&q=80',
     mapCoords: { x: 316, y: 282 }
   },
   {
-    id: 'alc-farrukhabad',
-    city: 'Farrukhabad',
-    state: 'Uttar Pradesh',
+    id: 'alc-bhilwara',
+    city: 'Bhilwara',
+    state: 'Rajasthan',
     isHQ: false,
-    isComingSoon: true,
-    branchName: 'Farrukhabad ALC (Coming Soon)',
-    fullAddress: 'Coming Soon - Farrukhabad, Uttar Pradesh',
-    centerHead: 'Centre In-charge (Upcoming)',
+    isComingSoon: false,
+    branchName: 'Bhilwara ALC',
+    fullAddress: 'Pur road near Bhana music Azad Nagar BHILWARA',
+    centerHead: 'Centre In-charge',
     phone: '011-69290447',
     email: 'alc@bankplus.in',
     timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
-    facilities: ['Authorized Learning Centre (Opening Soon)'],
-    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&auto=format&fit=crop&q=80',
-    mapCoords: { x: 241, y: 239 }
+    facilities: ['Authorized Learning Centre', 'Classroom Batch Hall', 'Admissions Cell'],
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 145, y: 270 }
+  },
+  {
+    id: 'alc-jodhpur',
+    city: 'Jodhpur',
+    state: 'Rajasthan',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Jodhpur ALC (Bankbridge Career Academy)',
+    fullAddress: 'Bankbridge Career Academy Kudi Bhagtasni housing board jodhpur (342005)',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Bankbridge Academic Suite', 'Speed Test CBT Lab'],
+    image: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 120, y: 248 }
+  },
+  {
+    id: 'alc-varanasi-ramkatora',
+    city: 'Varanasi',
+    state: 'Uttar Pradesh',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Varanasi ALC (Sure Success Institute)',
+    fullAddress: 'Sure success institute J-12/15 B-1-D Bauliya bag Ramkatora varanasi (221001)',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Sure Success Prep Wing', 'Live Interview Setup'],
+    image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 318, y: 285 }
+  },
+  {
+    id: 'alc-jhansi',
+    city: 'Jhansi',
+    state: 'Uttar Pradesh',
+    isHQ: false,
+    isComingSoon: false,
+    branchName: 'Jhansi ALC (Data Tech Institute)',
+    fullAddress: 'Data tech institute of science technology, 21, gurukripa complex rani mahal road jhansi',
+    centerHead: 'Centre In-charge',
+    phone: '011-69290447',
+    email: 'alc@bankplus.in',
+    timings: 'Mon - Sat: 9:00 AM - 7:00 PM',
+    facilities: ['Authorized Learning Centre', 'Data Tech Computer Lab', 'Banking Classrooms'],
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80',
+    mapCoords: { x: 228, y: 286 }
   },
   {
     id: 'alc-bareilly',
@@ -1132,7 +1481,8 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-1-classroom-life.jpg',
     caption: 'Mock Interview and Group Discussion practice sessions to eliminate hesitation',
-    tag: 'Classroom Life'
+    tag: 'Classroom Life',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   },
   {
     id: 'gallery-2',
@@ -1140,7 +1490,8 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-2-panel-mock-interview.jpg',
     caption: 'Panel Mock Interview to Remove Hesitation and Build Confidence',
-    tag: 'Interview'
+    tag: 'Interview',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   },
   {
     id: 'gallery-3',
@@ -1148,7 +1499,8 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-3-faculty-led-session.jpg',
     caption: '1-on-1 Simulated Mock Interview with Former RBI & SBI Chief General Managers',
-    tag: '1-on-1 Mock Prep'
+    tag: '1-on-1 Mock Prep',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   },
   {
     id: 'gallery-4',
@@ -1156,7 +1508,8 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-4-banking-systems-lab.jpg',
     caption: 'Core Banking Software & Finacle simulation session for private bank placements',
-    tag: 'Banking Systems Lab'
+    tag: 'Banking Systems Lab',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   },
   {
     id: 'gallery-5',
@@ -1164,7 +1517,8 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-5-selection-moment.jpg',
     caption: 'Official Felicitation and Appointment Letter Handover Ceremony',
-    tag: 'Selection Moment'
+    tag: 'Selection Moment',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   },
   {
     id: 'gallery-6',
@@ -1172,6 +1526,7 @@ export const STUDENT_COMMUNITY_GALLERY: CommunityGalleryItem[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&auto=format&fit=crop&q=80',
     fileName: 'gallery-6-alumni-network.jpg',
     caption: 'Alumni Network Gathering of Placed BankPlus Probationary Officers & Managers',
-    tag: 'Alumni Network'
+    tag: 'Alumni Network',
+    facebookLink: 'https://www.facebook.com/bankpluslearning/'
   }
 ];

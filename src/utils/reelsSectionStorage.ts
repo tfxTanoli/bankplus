@@ -1,7 +1,7 @@
 // Utility to manage custom Heading Text and Images for the Facebook Reels / Student Videos Section
 // Persists in localStorage and IndexedDB with cross-component event notification
 
-import { FACEBOOK_STUDENT_REELS } from '../data/mockData';
+import { FACEBOOK_STUDENT_REELS, OFFICIAL_FACEBOOK, OFFICIAL_FACEBOOK_HANDLE } from '../data/mockData';
 import { compressImage, saveDrillClassroomPhoto, getDrillClassroomPhotos } from './photoStorage';
 
 export interface ReelsSectionText {
@@ -46,10 +46,24 @@ export const getReelsSectionText = (): ReelsSectionText => {
     const raw = localStorage.getItem(TEXT_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return {
+      const text: ReelsSectionText = {
         ...DEFAULT_REELS_SECTION_TEXT,
         ...parsed
       };
+      // Sanitize any previous Instagram references in user's browser cache
+      if (text.buttonLink && text.buttonLink.includes('instagram.com')) {
+        text.buttonLink = OFFICIAL_FACEBOOK;
+      }
+      if (text.buttonText && text.buttonText.includes('Instagram')) {
+        text.buttonText = text.buttonText.replace(/Instagram/gi, 'Facebook');
+      }
+      if (text.eyebrow && text.eyebrow.includes('Instagram')) {
+        text.eyebrow = text.eyebrow.replace(/Instagram/gi, 'Facebook');
+      }
+      if (text.heading && text.heading.includes('@bankplus_learning')) {
+        text.heading = text.heading.replace('@bankplus_learning', OFFICIAL_FACEBOOK_HANDLE);
+      }
+      return text;
     }
   } catch (err) {
     console.warn('Failed to load custom reels section text:', err);
@@ -113,6 +127,7 @@ export const getMergedReelsList = (): CustomReelItem[] => {
     return {
       ...defaultReel,
       ...custom,
+      facebookLink: (custom.facebookLink && !custom.facebookLink.includes('instagram.com')) ? custom.facebookLink : (defaultReel.facebookLink || OFFICIAL_FACEBOOK),
       thumbnail: customThumbnail
     };
   });

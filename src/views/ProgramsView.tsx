@@ -80,7 +80,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
           Designed by former bank executive directors and recruitment leaders. Dual-track preparation for Government exams and Private Banking careers.
         </p>
 
-        {/* 100% Selection Guarantee Prominent Callout Banner */}
+        {/* Unlimited Training + Unlimited Interviews Prominent Callout Banner */}
         <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-blue-50 border-2 border-amber-400 shadow-sm max-w-3xl mx-auto text-left">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-black shadow-xs mt-0.5">
@@ -89,7 +89,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
             <div className="grow">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <span className="text-xs font-black uppercase tracking-wider text-amber-800 block">
-                  Official Institutional Guarantee
+                  Official Institutional Commitment
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-xs">
                   <CreditCard className="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
           {[
             { id: 'all', label: 'All Flagship Programs' },
-            { id: 'hybrid', label: '★ Selection Guarantee (Hybrid)' },
+            { id: 'hybrid', label: '★ Govt + Pvt Hybrid Track' },
             { id: 'govt', label: 'Government Banking (SBI/IBPS)' },
             { id: 'private', label: 'Young Bankers (Private)' },
           ].map(tab => (
@@ -437,7 +437,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed">
-                Connect directly for seat reservation in our 100% Selection Guarantee Cohorts.
+                Connect directly for seat reservation in our Unlimited Training + Unlimited Interviews Cohorts.
               </p>
 
               <div className="flex flex-col gap-2.5">
@@ -503,7 +503,13 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
               key={item.id}
               className="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 group hover:shadow-lg transition-all"
             >
-              <div className="relative h-48 overflow-hidden bg-slate-100">
+              <a 
+                href={item.facebookLink || OFFICIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative h-48 overflow-hidden bg-slate-100 block group/photo cursor-pointer"
+                title="Click to view photo on BankPlus Facebook"
+              >
                 <img 
                   src={item.image} 
                   alt={item.caption}
@@ -518,7 +524,13 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({ onOpenEnquiry }) => 
                 <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[11px] font-bold backdrop-blur-xs">
                   {item.tag}
                 </div>
-              </div>
+                <div className="absolute top-3 right-3 z-20">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-sm">
+                    <Facebook className="w-2.5 h-2.5 fill-white" />
+                    <span>Facebook</span>
+                  </span>
+                </div>
+              </a>
               <div className="p-4">
                 <p className="text-xs font-bold text-slate-800 leading-snug">
                   {item.caption}

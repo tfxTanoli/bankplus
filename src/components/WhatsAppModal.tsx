@@ -6,6 +6,8 @@ import {
   OFFICIAL_COURSE_WHATSAPP_RAW,
   OFFICIAL_ALC_WHATSAPP, 
   OFFICIAL_ALC_WHATSAPP_RAW,
+  OFFICIAL_PLACEMENT_WHATSAPP,
+  OFFICIAL_PLACEMENT_WHATSAPP_RAW,
   OFFICIAL_CONTACT_PHONE,
   OFFICIAL_CONTACT_PHONE_RAW,
   PLAY_STORE_APP_NAME,
@@ -27,6 +29,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'channels' | 'direct'>(initialTab);
   const [selectedChannelId, setSelectedChannelId] = useState(initialStateId);
+  const [channelQuery, setChannelQuery] = useState('');
   const [copied, setCopied] = useState(false);
   const [joinedSuccess, setJoinedSuccess] = useState(false);
 
@@ -128,12 +131,27 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
           {activeTab === 'channels' ? (
             <>
               {/* State selection pills */}
-              <div>
-                <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-                  Select State Broadcast Channel:
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                  {WHATSAPP_CHANNELS.map((ch) => {
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    Select State Channel ({WHATSAPP_CHANNELS.length} All-India Channels):
+                  </label>
+                  <span className="text-[10px] font-bold text-emerald-700">
+                    WA: {OFFICIAL_PLACEMENT_WHATSAPP}
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  value={channelQuery}
+                  onChange={(e) => setChannelQuery(e.target.value)}
+                  placeholder="Filter state (e.g. Maharashtra, North East, Gujarat)..."
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                />
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pr-1">
+                  {WHATSAPP_CHANNELS.filter((ch) => {
+                    const q = channelQuery.trim().toLowerCase();
+                    return !q || ch.state.toLowerCase().includes(q) || ch.cityFocus.toLowerCase().includes(q);
+                  }).map((ch) => {
                     const isSelected = ch.id === selectedChannelId;
                     return (
                       <button
@@ -151,7 +169,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                         <div className="truncate font-bold text-xs">{ch.state}</div>
                         <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                          <span>Active Alerts</span>
+                          <span>Placement WA</span>
                         </div>
                       </button>
                     );
@@ -208,7 +226,9 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                 >
                   <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 fill-slate-950 text-slate-950" />
                   <span>
-                    {joinedSuccess ? 'Opening WhatsApp Channel...' : `Join ${currentChannel.state} WhatsApp Channel`}
+                    {joinedSuccess
+                      ? `Opening Placement WhatsApp (${OFFICIAL_PLACEMENT_WHATSAPP})...`
+                      : `Join ${currentChannel.state} via Placement WA (${OFFICIAL_PLACEMENT_WHATSAPP})`}
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 ml-1" />
                 </button>
@@ -219,11 +239,11 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                     className="text-xs text-slate-600 hover:text-slate-900 flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copied ? 'Link Copied!' : 'Copy Invite Link'}</span>
+                    <span>{copied ? 'WhatsApp Link Copied!' : 'Copy Placement WhatsApp Link'}</span>
                   </button>
 
                   <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-emerald-600" /> 100% Free & Verified
+                    <Shield className="w-3 h-3 text-emerald-600" /> Official Placement: {OFFICIAL_PLACEMENT_WHATSAPP}
                   </span>
                 </div>
               </div>
@@ -233,6 +253,26 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed">
                 Connect instantly with our verified academic counseling team or national franchise division.
               </p>
+
+              {/* Official Placement WhatsApp Channel */}
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+                <div className="space-y-0.5">
+                  <span className="text-[10px] font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1">
+                    <MessageCircle className="w-3 h-3 text-emerald-700" /> Official Placement WhatsApp
+                  </span>
+                  <div className="text-base font-black text-slate-900">{OFFICIAL_PLACEMENT_WHATSAPP}</div>
+                  <p className="text-[11px] text-slate-600">State-wise job alerts, interview drives & placement support</p>
+                </div>
+                <a
+                  href={`https://wa.me/${OFFICIAL_PLACEMENT_WHATSAPP_RAW}?text=Hi%20BankPlus%20Official%20Placement%20Desk%2C%20please%20add%20me%20to%20my%20state%20banking%20job%20alerts%20channel.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-black text-xs shadow-xs flex items-center gap-1.5 shrink-0 transition-transform hover:scale-105"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
 
               {/* Official Phone Helpline Channel */}
               <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">

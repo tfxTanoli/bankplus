@@ -114,8 +114,8 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wide block">Hiring Bank Partners</span>
         </div>
         <div className="space-y-1 pt-5 border-t border-slate-100 sm:pt-0 sm:border-t-0">
-          <span className="text-3xl sm:text-4xl font-black text-[#003399] block leading-tight">100%</span>
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wide block">Selection Guarantee</span>
+          <span className="text-3xl sm:text-4xl font-black text-[#003399] block leading-tight">Unlimited</span>
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wide block">Training &amp; Interviews</span>
         </div>
         <div className="space-y-1 pt-5 border-t border-slate-100 sm:pt-0 sm:border-t-0">
           <span className="text-3xl sm:text-4xl font-black text-slate-900 block leading-tight">68%</span>
@@ -123,7 +123,7 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
         </div>
       </div>
 
-      {/* 100% Selection Guarantee Banner */}
+      {/* Unlimited Training + Unlimited Interviews Banner */}
       <div className="bg-gradient-to-r from-[#001f5c] via-[#003399] to-[#0ea5e9] rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-blue-400/30 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3 text-center md:text-left">
           <div className="w-12 h-12 rounded-xl bg-[#ffcc00] text-slate-950 flex items-center justify-center shrink-0 font-black shadow-md">
@@ -134,7 +134,7 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
               Backed by Official Career Commitment
             </div>
             <div className="text-base sm:text-lg font-black text-white">
-              100% Selection Guarantee = Unlimited Training + Unlimited Interviews till Selection
+              Unlimited Training + Unlimited Interviews till Selection
             </div>
             <p className="text-xs text-blue-100">
               Zero additional fees for batch revisions, CBT speed tests, and corporate bank interview drives until your appointment letter is issued.
@@ -142,7 +142,7 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
           </div>
         </div>
         <a
-          href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20know%20about%20the%20100%25%20Selection%20Guarantee%20program.`}
+          href={`https://wa.me/${OFFICIAL_COURSE_WHATSAPP_RAW}?text=Hi%20BankPlus%2C%20I%20want%20to%20know%20about%20the%20Unlimited%20Training%20%2B%20Unlimited%20Interviews%20program.`}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-transform hover:scale-105 flex items-center gap-2 cursor-pointer"
@@ -178,7 +178,7 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
               href={reelsText.buttonLink || OFFICIAL_FACEBOOK}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 shadow-xs"
+              className="px-4 py-2 rounded-xl bg-[#1877F2] hover:bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 shadow-xs"
             >
               <Facebook className="w-4 h-4 text-blue-400" />
               <span>{reelsText.buttonText}</span>
@@ -220,12 +220,13 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
                     </span>
                   </div>
 
-                  {/* Center Play Icon */}
+                  {/* Center Play Icon with Facebook Redirect */}
                   <a 
                     href={reel.facebookLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="absolute inset-0 flex items-center justify-center cursor-pointer z-10"
+                    title="Watch video on Facebook"
                   >
                     <div className="w-12 h-12 rounded-full bg-white/90 text-[#1877F2] flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#1877F2] group-hover:text-white transition-all">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -297,7 +298,13 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
                 key={item.id}
                 className="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 hover:border-[#003399] hover:shadow-lg transition-all flex flex-col justify-between"
               >
-                <div className="relative h-52 overflow-hidden bg-slate-100 group">
+                <a 
+                  href={item.facebookLink || OFFICIAL_FACEBOOK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative h-52 overflow-hidden bg-slate-100 group block cursor-pointer"
+                  title="Click to view photo on BankPlus Facebook"
+                >
                   <img
                     src={item.image}
                     alt={item.caption}
@@ -316,7 +323,14 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
                       {item.tag}
                     </span>
                   </div>
-                </div>
+
+                  <div className="absolute top-3 right-3 z-20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1877F2]/90 hover:bg-[#1877F2] text-white text-[10px] font-bold shadow-sm transition-transform group-hover:scale-105">
+                      <Facebook className="w-3 h-3 fill-white" />
+                      <span>Facebook</span>
+                    </span>
+                  </div>
+                </a>
 
                 <div className="p-4 bg-white">
                   <p className="text-xs font-bold text-slate-800 leading-snug">
@@ -351,7 +365,7 @@ export const SuccessStoriesView: React.FC<SuccessStoriesViewProps> = ({
             href={OFFICIAL_FACEBOOK}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm rounded-xl transition-colors flex items-center gap-2"
+            className="px-6 py-3.5 bg-[#1877F2] hover:bg-blue-600 border border-white/20 text-white font-bold text-sm rounded-xl transition-colors flex items-center gap-2 shadow-md"
           >
             <Facebook className="w-4 h-4" />
             <span>Follow {OFFICIAL_FACEBOOK_HANDLE}</span>
